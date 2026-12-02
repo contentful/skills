@@ -3,7 +3,7 @@ overrides:
   basic-ftp: 6.2.4
   express-rate-limit: 8.7.5
   hono: 4.13.23
-  ip-address: 10.7.6
+  ip-address: 10.7.7
 
 allowBuilds:
   esbuild: true
