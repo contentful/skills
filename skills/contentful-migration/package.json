@@ -1,6 +1,6 @@
 {
   "name": "@contentful/skill-contentful-migration",
-  "version": "2.9.3",
+  "version": "2.9.4",
   "description": "Write and run Contentful content model migration scripts",
   "license": "MIT",
   "files": [
