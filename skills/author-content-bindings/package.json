@@ -1,6 +1,6 @@
 {
   "name": "@contentful/skill-author-content-bindings",
-  "version": "2.9.7",
+  "version": "2.9.8",
   "description": "Create and update Contentful Data Assemblies (Binding Sets) for Components and Experience Templates",
   "license": "MIT",
   "files": [
