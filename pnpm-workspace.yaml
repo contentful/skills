@@ -1,7 +1,7 @@
 overrides:
   contentful-sdk-core>qs: 6.16.0
   basic-ftp: 6.2.4
-  express-rate-limit: 8.7.5
+  express-rate-limit: 8.7.6
   hono: 5.0.1
   ip-address: 10.7.7
 

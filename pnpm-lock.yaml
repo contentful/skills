@@ -184,7 +184,7 @@ settings:
 overrides:
   contentful-sdk-core>qs: 6.16.0
   basic-ftp: 6.2.4
-  express-rate-limit: 8.7.5
+  express-rate-limit: 8.7.6
   hono: 5.0.1
   ip-address: 10.7.7
 
@@ -1451,8 +1451,8 @@ packages:
     resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
     engines: {node: '>=18.0.0'}
 
-  express-rate-limit@8.7.5:
-    resolution: {integrity: sha512-wi+v38cx2EqD0JnhE/e74o5tFqKWUOAPFJIgyEiqJ8v2MNpoOAA3kI2hXYOI+YM+HE5yqbdAlVxm2GqOIeYOgA==}
+  express-rate-limit@8.7.6:
+    resolution: {integrity: sha512-dJhOEVq65pkGdDvM1sw/w8FbZTC+zvbfK53sW/7wXLnIaNw6p9lD9R5jz87T1XAyOKrxU8ICDlibW9VvlZ9p4Q==}
     engines: {node: '>= 16'}
     peerDependencies:
       express: '>= 4.11'
@@ -2552,7 +2552,7 @@ snapshots:
       eventsource: 3.0.7
       eventsource-parser: 3.0.8
       express: 5.2.1
-      express-rate-limit: 8.7.5(express@5.2.1)
+      express-rate-limit: 8.7.6(express@5.2.1)
       hono: 5.0.1
       jose: 6.2.3
       json-schema-typed: 8.0.2
@@ -3247,7 +3247,7 @@ snapshots:
     dependencies:
       eventsource-parser: 3.0.8
 
-  express-rate-limit@8.7.5(express@5.2.1):
+  express-rate-limit@8.7.6(express@5.2.1):
     dependencies:
       debug: 4.4.3
       express: 5.2.1
