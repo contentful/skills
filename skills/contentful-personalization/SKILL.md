@@ -212,3 +212,4 @@ Quick-reference topics accessible without running the full workflow:
 - **optimization-react-native**: @contentful/optimization React Native integration
 - **contentful-integration-guide**: Contentful CMS integration: content types, ExperienceMapper, publishing workflow
 - **implementation-examples**: Real code examples: providers, BlockRenderer, Experience component patterns
+- **source-and-build**: Where the generated bundle comes from and how CI verifies it matches source

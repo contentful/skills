@@ -52,3 +52,12 @@ jobs:
 
       - name: Test
         run: pnpm run test
+
+      - name: Verify generated skills match source
+        run: |
+          pnpm run build
+          git add --intent-to-add skills
+          git diff --exit-code --stat -- skills || {
+            echo "::error::Generated skill output is stale. Run 'pnpm run build' and commit the result."
+            exit 1
+          }

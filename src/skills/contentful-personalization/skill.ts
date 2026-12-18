@@ -98,6 +98,12 @@ export default skill({
     description:
       'Unified Contentful personalization skill for new setup, existing-integration extensions, diagnostics, and reference documentation',
     license: 'MIT',
+    homepage: 'https://github.com/contentful/skills/tree/main/src/skills/contentful-personalization',
+    repository: {
+      type: 'git',
+      url: 'https://github.com/contentful/skills',
+      directory: 'src/skills/contentful-personalization',
+    },
     files: ['SKILL.md', 'scripts/**', 'bin/**', 'references/**'],
   },
 })
@@ -348,6 +354,10 @@ export default skill({
   .topic('implementation-examples', {
     label: 'Real code examples: providers, BlockRenderer, Experience component patterns',
     content: ({ refs }) => refs.load('implementation-examples.md'),
+  })
+  .topic('source-and-build', {
+    label: 'Where the generated bundle comes from and how CI verifies it matches source',
+    content: ({ refs }) => refs.load('source-and-build.md'),
   })
 
   // --- Sub-skills ---
