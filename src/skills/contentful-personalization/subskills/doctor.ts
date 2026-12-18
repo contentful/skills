@@ -448,8 +448,14 @@ export default skill({
           - **CMA Token / CFPAT** (Content Management, Personal Access Token) — Contentful Account settings > CMA tokens. Optional; only used to hit the /optimization-doctor endpoint for a live-events check.
           - **Environment** — Usually "master" for Contentful, "main" for the personalization SDK
 
-          If the user provides credentials, set runCredentialChecks = true and put the values they
-          give you into corrections. If the user skips, set runCredentialChecks = false.
+          Recommend adding the values to the project's local, git-ignored env file (for example
+          \`.env.local\`) so they stay out of the conversation, then choosing rescan.
+
+          - If the user added them to an env file → set rescan = true and runCredentialChecks = true,
+            with no corrections.
+          - If the user pastes credentials instead → set runCredentialChecks = true and put the values
+            they give you into corrections. Do not repeat them back in prose.
+          - If the user skips → set runCredentialChecks = false.
         `,
         view('🔍 Environment Variable Scan', envTable),
         act.askUser({
@@ -457,9 +463,14 @@ export default skill({
           question: 'Can you provide credentials for a full diagnostic?',
           options: [
             {
+              value: 'rescan',
+              label: '🔄 I added them to an env file',
+              description: 'Rescan the project env files (keeps secrets out of the chat)',
+            },
+            {
               value: 'provide',
-              label: '🔑 Yes, I can provide credentials',
-              description: 'Paste your Contentful and/or personalization credentials',
+              label: '🔑 Paste credentials here',
+              description: 'Share Contentful and/or personalization credentials in the chat',
             },
             {
               value: 'decline',
@@ -473,6 +484,8 @@ export default skill({
     response: type({
       // Whether to run the checks that need credentials (API connectivity + content survey).
       runCredentialChecks: 'boolean',
+      // The user updated a local env file; scan again instead of taking values through the chat.
+      'rescan?': 'boolean',
       // ONLY user-supplied overrides go here — never the auto-scanned values, and never a
       // masked preview. Each field, if present, replaces the scanned value in apply-credentials.
       'corrections?': {
@@ -493,7 +506,7 @@ export default skill({
         },
       },
     }),
-    next: 'apply-credentials',
+    next: ({ response }) => (response.rescan ? 'scan-credentials' : 'apply-credentials'),
   })
 
   .step('apply-credentials', {
