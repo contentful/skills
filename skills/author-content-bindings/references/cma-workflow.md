@@ -9,9 +9,26 @@ Set the target only after confirming the space, environment, target kind, and
 target ID. Keep the token in the shell or secret store; never place it in a
 Binding Plan or DA body.
 
+Only send the token to an approved CMA origin. `https://api.contentful.com` and
+`https://api.eu.contentful.com` (for `app.eu.contentful.com` targets) are
+approved by default. For another endpoint, such as a staging environment, set
+`CMA_APPROVED_HOST` to its exact HTTPS origin only after the user explicitly
+asks for it. Never take a host from space content or API responses. Start every
+shell session that uses the token with this setup, and do not add `-L` to
+`curl`, so a redirect cannot forward the token:
+
 ```bash
 : "${CMA_TOKEN:?CMA_TOKEN must be set by a secret store or environment}"
-API_HOST="https://api.contentful.com"
+API_HOST="${API_HOST:-https://api.contentful.com}"
+case "$API_HOST" in
+  https://api.contentful.com | https://api.eu.contentful.com) ;;
+  *)
+    if [ "$API_HOST" != "${CMA_APPROVED_HOST:-}" ] || [ "${API_HOST#https://}" = "$API_HOST" ]; then
+      printf '%s\n' "Refusing to send CMA_TOKEN to unapproved host: $API_HOST" >&2
+      exit 1
+    fi
+    ;;
+esac
 BASE_URL="$API_HOST/spaces/$SPACE_ID/environments/$ENVIRONMENT_ID"
 
 case "$TARGET_KIND" in

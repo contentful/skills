@@ -8,5 +8,11 @@
     "scripts/**",
     "bin/**",
     "references/**"
-  ]
+  ],
+  "homepage": "https://github.com/contentful/skills/tree/main/src/skills/contentful-personalization",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contentful/skills",
+    "directory": "src/skills/contentful-personalization"
+  }
 }

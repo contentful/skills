@@ -5,6 +5,34 @@ import doctorSkill from './subskills/doctor.js';
 import extendExistingSkill from './subskills/develop.js';
 import { VERSION } from './version.js';
 
+// Pre-approve only read-only tools. Writes and page interactions stay available but go through
+// the host's normal permission prompt instead of being auto-approved.
+const CONTENTFUL_MCP_SERVERS = ['mcp__contentful-mcp', 'mcp__plugin_contentful_contentful-mcp'];
+const CONTENTFUL_READ_TOOLS = ['get_*', 'list_*', 'search_*', 'resolve_entry_references'];
+const CHROME_DEVTOOLS_SERVERS = ['mcp__chrome-devtools', 'mcp__plugin_chrome-devtools-mcp_chrome-devtools'];
+const BROWSER_INSPECTION_TOOLS = [
+  'new_page',
+  'navigate_page',
+  'select_page',
+  'list_pages',
+  'wait_for',
+  'take_snapshot',
+  'take_screenshot',
+  'list_console_messages',
+  'get_console_message',
+  'list_network_requests',
+  'get_network_request',
+];
+
+const SKILL_SYSTEM = [
+  'Credentials: read secrets from project env files or the process environment through the',
+  'skill actions; never print, repeat, or summarize raw secret values. Prefer asking the user to',
+  'add missing values to a local, git-ignored env file and rescanning over pasting them in chat.',
+  'Contentful writes: this workflow reads Contentful data; content setup and publishing happen in',
+  'the Contentful web app. Do not create, update, publish, or delete Contentful entities unless the',
+  'user explicitly asks, and show the exact change for approval first.',
+].join(' ');
+
 type InitialIntent = 'onboard' | 'live-debug' | 'doctor' | 'extend-existing' | 'reference' | 'unclear';
 type SetupContext = 'explicit-working' | 'explicit-broken' | 'not-established';
 
@@ -56,11 +84,10 @@ export default skill({
     'experience.ninetailed.co',
   ],
   argumentHint: '[question or topic]',
+  system: SKILL_SYSTEM,
   allowedTools: [
-    'mcp__contentful-mcp__*',
-    'mcp__chrome-devtools__*',
-    'mcp__plugin_*chrome-devtools*__*',
-    'mcp__plugin_contentful_contentful-mcp__*',
+    ...CONTENTFUL_READ_TOOLS.flatMap((tool) => CONTENTFUL_MCP_SERVERS.map((server) => `${server}__${tool}`)),
+    ...BROWSER_INSPECTION_TOOLS.flatMap((tool) => CHROME_DEVTOOLS_SERVERS.map((server) => `${server}__${tool}`)),
     'mcp__plugin_contentful_contentful-personalization__*',
   ],
   license: 'MIT',
@@ -71,6 +98,12 @@ export default skill({
     description:
       'Unified Contentful personalization skill for new setup, existing-integration extensions, diagnostics, and reference documentation',
     license: 'MIT',
+    homepage: 'https://github.com/contentful/skills/tree/main/src/skills/contentful-personalization',
+    repository: {
+      type: 'git',
+      url: 'https://github.com/contentful/skills',
+      directory: 'src/skills/contentful-personalization',
+    },
     files: ['SKILL.md', 'scripts/**', 'bin/**', 'references/**'],
   },
 })
@@ -321,6 +354,10 @@ export default skill({
   .topic('implementation-examples', {
     label: 'Real code examples: providers, BlockRenderer, Experience component patterns',
     content: ({ refs }) => refs.load('implementation-examples.md'),
+  })
+  .topic('source-and-build', {
+    label: 'Where the generated bundle comes from and how CI verifies it matches source',
+    content: ({ refs }) => refs.load('source-and-build.md'),
   })
 
   // --- Sub-skills ---

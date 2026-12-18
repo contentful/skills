@@ -830,6 +830,42 @@ test('doctor: gate → done (findings are enough)', async () => {
   assert.ok(!result.path.includes('review'));
 });
 
+test('doctor: rescan after the user adds credentials to an env file', async () => {
+  const result = await runSkill(doctorSkill, {
+    model: mockModel({
+      'detect-sdk': {
+        framework: 'nextjs-app',
+        frameworkVersion: '15.3.0',
+        projectPath: '.',
+      },
+      'scan-credentials': [
+        { envVars: [{ name: 'OPTIMIZATION_CLIENT_ID', status: 'missing' }] },
+        {
+          envVars: [{ name: 'OPTIMIZATION_CLIENT_ID', status: 'set', maskedValue: '3ad32994' }],
+          optimization: { clientId: 'client-uuid', environment: 'main' },
+        },
+      ],
+      'confirm-credentials': [{ runCredentialChecks: true, rescan: true }, { runCredentialChecks: true }],
+      'programmatic-gate': { choice: 'done', problemDescription: '' },
+      done: { message: 'Thanks' },
+    }),
+  });
+
+  assert.equal(result.path.filter((step) => step === 'scan-credentials').length, 2);
+  assert.ok(result.path.includes('apply-credentials'));
+  assert.ok(result.path.includes('done'));
+});
+
+test('skill pre-approves read-only Contentful and browser tools only', () => {
+  const tools = skill.allowedTools as string[];
+
+  assert.ok(tools.includes('mcp__contentful-mcp__get_*'));
+  assert.ok(tools.includes('mcp__plugin_contentful_contentful-mcp__search_*'));
+  assert.ok(tools.includes('mcp__chrome-devtools__list_network_requests'));
+  assert.ok(!tools.some((tool) => tool.endsWith('__*') && !tool.includes('contentful-personalization')));
+  assert.ok(!tools.some((tool) => /(create|update|publish|delete|click|fill|evaluate)/.test(tool)));
+});
+
 // --- Develop sub-skill tests ---
 
 test('extend-existing analyze → plan → implement path', async () => {
